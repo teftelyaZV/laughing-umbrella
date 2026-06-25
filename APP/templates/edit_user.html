@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактирование пользователя</title>
+</head>
+<body>
+    <h2>Редактирование: {{ user.FullName }}</h2>
+
+    <form method="POST">
+        <p>ФИО: <input type="text" name="FullName" value="{{ user.FullName }}" required></p>
+        <p>Телефон: <input type="text" name="phone_number" value="{{ user.phone_number }}" required></p>
+        <p>Дата рождения: <input type="date" name="birth_date" value="{{ user.birth_date|date:'Y-m-d' }}" required></p>
+
+        <p>Категория:
+            <select name="Category" required>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if cat.id == user.Category.id %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>Суперюзер:
+            <input type="checkbox" name="is_superuser" {% if user.is_superuser %}checked{% endif %}>
+        </p>
+
+        <p>Новый пароль (если нужно изменить):
+            <input type="text" name="password">
+        </p>
+
+        <button type="submit">Сохранить изменения</button>
+    </form>
+
+    <br>
+    <a href="{% url 'index' %}">← Назад к списку</a>
+</body>
+</html>

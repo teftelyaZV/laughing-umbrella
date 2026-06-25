@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+</head>
+<body>
+    <h2>РЕГИСТРАЦИЯ</h2>
+
+    <form method="POST">
+        <input type="text" name="FullName" placeholder="ФИО" required>
+        <br><br>
+        <input type="text" name="phone_number" placeholder="Номер телефона" required>
+        <br><br>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <br><br>
+        <input type="date" name="birth_date" required>
+        <br><br>
+        <select name="Category" required>
+            <option value="1">Пенсионер</option>
+            <option value="2">Взрослый</option>
+            <option value="3">Початок</option>
+        </select>
+        <br><br>
+        <button type="submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+    </form>
+
+    <br>
+    <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Панель Администратора</title>
+</head>
+<body>
+    <h2>Панель управления — Администратор</h2>
+    <p>Привет, {{ full_name }}! 👑</p>
+    <a href="{% url 'index' %}">Обычный просмотр</a> |
+    <a href="{% url 'logout' %}">Выйти</a>
+
+    <h3>Список пользователей</h3>
+    <table border="3">
+        <thead>
+        <th>FullName</th>
+        <th>Телефон</th>
+        <th>Дата рождения</th>
+        <th>Категория</th>
+        <th>Действия</th>
+        </thead>
+        <tbody>
+        {% for i in show_users %}
+        <tr>
+            <td>{{i.FullName}}</td>
+            <td>{{i.phone_number}}</td>
+            <td>{{i.birth_date}}</td>
+            <td>{{i.Category.name}}</td>
+            <td>
+                <a href="{% url 'delete_user' i.id %}"
+                   onclick="return confirm('Удалить пользователя {{i.FullName}}?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

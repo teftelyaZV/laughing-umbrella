@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список пользователей</title>
+</head>
+<body>
+    <h2>Список пользователей</h2>
+    <p>Привет, {{ full_name }}!</p>
+
+    {% if is_superuser %}
+        <p><strong>👑 Вы — Суперюзер</strong></p>
+    {% endif %}
+
+    <a href="{% url 'logout' %}">Выйти</a>
+
+    <br><br>
+
+    <table border="3">
+        <thead>
+            <tr>
+                <th>FullName</th>
+                <th>Телефон</th>
+                <th>Дата рождения</th>
+                <th>Категория</th>
+                {% if is_superuser %}
+                <th>Действия</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in show_users %}
+            <tr>
+                <td>{{ i.FullName }}</td>
+                <td>{{ i.phone_number }}</td>
+                <td>{{ i.birth_date }}</td>
+                <td>{{ i.Category.name|default:"—" }}</td>
+
+                {% if is_superuser %}
+                <td>
+                    <a href="{% url 'edit_user' i.id %}">Изменить</a> |
+                    <a href="{% url 'delete_user' i.id %}"
+                       onclick="return confirm('Вы уверены, что хотите удалить {{ i.FullName }}?')">
+                        Удалить
+                    </a>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">Пользователей пока нет</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

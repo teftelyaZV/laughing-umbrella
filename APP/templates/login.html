@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+</head>
+<body>
+    <h2>ВХОД</h2>
+    <form method="POST">
+        <input type="text" name="FullName" placeholder="ФИО" required>
+        <br><br>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <br><br>
+        <button type="submit">ВОЙТИ</button>
+    </form>
+
+    <br>
+    <p>Нет аккаунта? <a href="{% url 'registr' %}">Зарегистрироваться</a></p>
+</body>
+</html>
